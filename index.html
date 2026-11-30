@@ -1798,7 +1798,7 @@ function renderHome() {
       </div>`;
 
     btnWrap.innerHTML = isViewingToday
-      ? `<button class="btn-primary mt12" onclick="startWorkout()">Start Session →</button>`
+      ? `<button class="btn-primary mt12" onclick="startWorkout('${nextWorkout.id}')">Start Session →</button>`
       : `<p style="text-align:center;color:var(--text-muted);font-size:13px;padding:8px 0">${isPast ? 'Session not logged' : 'Scheduled workout'}</p>`;
   }
 }
@@ -1945,8 +1945,8 @@ let restTimerInterval = null;
 let restTimeLeft = 0;
 let restTotalTime = 90;
 
-function startWorkout() {
-  const wk = getNextWorkout();
+function startWorkout(workoutId) {
+  const wk = (workoutId && getWorkouts().find(w => w.id === workoutId)) || getNextWorkout();
   activeWorkout = {
     id: wk.id,
     name: wk.name,

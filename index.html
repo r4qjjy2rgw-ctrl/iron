@@ -1331,6 +1331,7 @@ function getWorkouts() {
 function getWorkoutById(id) {
   return getWorkouts().find(w => w.id === id);
 }
+function localDate(d=new Date()){const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;}
 function saveData(d) { localStorage.setItem('ironData', JSON.stringify(d)); }
 
 let appData = loadData();
@@ -1671,7 +1672,7 @@ function goToday() {
 
 function renderHome() {
   const now = viewDate;
-  const isViewingToday = now.toISOString().slice(0,10) === realToday.toISOString().slice(0,10);
+  const isViewingToday = localDate(now) === localDate(realToday);
 
   document.getElementById('home-date').textContent =
     now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}) +
@@ -1690,13 +1691,13 @@ function renderHome() {
   const strip = document.getElementById('week-strip');
   strip.innerHTML = '';
   const dayNames = ['Su','Mo','Tu','We','Th','Fr','Sa'];
-  const viewDateStr = now.toISOString().slice(0,10);
+  const viewDateStr = localDate(now);
 
   for(let i=0;i<7;i++){
     const d = new Date(weekStart); d.setDate(weekStart.getDate() + i);
-    const dateStr = d.toISOString().slice(0,10);
+    const dateStr = localDate(d);
     const hasSession = appData.sessions.some(s => s.date === dateStr);
-    const isToday = dateStr === realToday.toISOString().slice(0,10);
+    const isToday = dateStr === localDate(realToday);
     const isSelected = dateStr === viewDateStr;
     const el = document.createElement('div');
     el.className = 'week-day' +
@@ -1980,7 +1981,10 @@ function startTimer() {
   }, 1000);
 }
 
+function saveActive(){try{localStorage.setItem('ironActive',JSON.stringify({activeWorkout,activeExIdx,workoutStartTime}));}catch(e){}}
+function restoreActive(){try{const a=JSON.parse(localStorage.getItem('ironActive')||'null');if(!a||!a.activeWorkout)return;activeWorkout=a.activeWorkout;activeExIdx=a.activeExIdx||0;workoutStartTime=a.workoutStartTime||Date.now();document.getElementById('workout-active').classList.add('open');document.getElementById('active-workout-name').textContent=activeWorkout.name;renderActiveWorkout();startTimer();}catch(e){}}
 function renderActiveWorkout() {
+  saveActive();
   const workout = activeWorkout;
   // Nav tabs
   const nav = document.getElementById('exercise-nav');
@@ -2291,7 +2295,7 @@ function finishWorkout() {
   // Save session
   const durationMin = Math.max(1, Math.floor((Date.now()-workoutStartTime)/1000/60));
   const session = {
-    date: new Date().toISOString().slice(0,10),
+    date: localDate(),
     workoutId: activeWorkout.id,
     workoutName: activeWorkout.name,
     durationMin: durationMin,
@@ -2312,6 +2316,7 @@ function finishWorkout() {
   appData.sessions.push(session);
   appData.lastWorkoutIndex = getWorkouts().findIndex(w=>w.id===activeWorkout.id);
   saveData(appData);
+  localStorage.removeItem('ironActive');
 
   clearInterval(timerInterval);
   closeFinishModal();
@@ -2418,7 +2423,7 @@ function renderProgress() {
 function logBodyWeight() {
   const val = parseFloat(document.getElementById('weight-input').value);
   if(!val) return;
-  appData.bodyWeight.push({ date: new Date().toISOString().slice(0,10), weight: val });
+  appData.bodyWeight.push({ date: localDate(), weight: val });
   saveData(appData);
   document.getElementById('weight-input').value = '';
   renderWeightHistory();
@@ -2426,7 +2431,7 @@ function logBodyWeight() {
 
 function exportData() {
   const data = JSON.stringify(appData, null, 2);
-  const date = new Date().toISOString().slice(0,10);
+  const date = localDate();
   const blob = new Blob([data], {type: 'application/json'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -2482,6 +2487,7 @@ function renderWeightHistory() {
 // INIT
 // ════════════════════════════════════════════════
 renderHome();
+restoreActive();
 </script>
 </body>
 </html>

@@ -1742,10 +1742,17 @@ function renderHome() {
   const nextWorkout = scheduledWorkout;
 
   // Check if there's a logged session on this date
-  const existingSession = appData.sessions.find(s => s.date === viewDateStr);
+  const daySessions = appData.sessions.filter(s => s.date === viewDateStr);
+  const existingSession = daySessions[daySessions.length - 1];
 
   const cardWrap = document.getElementById('today-card-wrap');
   const btnWrap = document.getElementById('start-btn-wrap');
+  // Always allow starting a session today, even if one was logged or it's a rest day
+  // If something was already logged today, follow the A/B rotation instead of the schedule
+  const extraWorkout = existingSession ? getNextWorkout() : nextWorkout;
+  const startBtn = isViewingToday
+    ? `<button class="btn-primary mt12" onclick="startWorkout('${extraWorkout.id}')">Start ${extraWorkout.name} →</button>`
+    : '';
 
   if(existingSession) {
     // Show completed session summary
@@ -1767,7 +1774,7 @@ function renderHome() {
         </div>
         <div class="today-card-body">${exRows}</div>
       </div>`;
-    btnWrap.innerHTML = `<p style="text-align:center;color:var(--text-muted);font-size:13px;padding:8px 0">${setCount} sets · ${existingSession.durationMin||0} min · ${existingSession.volume||0} lbs lifted</p>`;
+    btnWrap.innerHTML = `<p style="text-align:center;color:var(--text-muted);font-size:13px;padding:8px 0">${setCount} sets · ${existingSession.durationMin||0} min · ${existingSession.volume||0} lbs lifted${daySessions.length>1?` · ${daySessions.length} sessions today`:''}</p>` + startBtn;
   } else if(!isWorkoutDay) {
     cardWrap.innerHTML = `
       <div class="rest-card">
@@ -1775,7 +1782,7 @@ function renderHome() {
         <div class="rest-title">Rest Day</div>
         <div class="rest-sub">Recovery is part of the program.<br>Next session: ${getNextWorkoutDayName()}</div>
       </div>`;
-    btnWrap.innerHTML = `<p style="text-align:center;color:var(--text-muted);font-size:13px;padding:8px 0">Next up: <strong style="color:var(--text)">${nextWorkout.name}</strong></p>`;
+    btnWrap.innerHTML = `<p style="text-align:center;color:var(--text-muted);font-size:13px;padding:8px 0">Next up: <strong style="color:var(--text)">${nextWorkout.name}</strong></p>` + startBtn;
   } else {
     const exPreviews = nextWorkout.exercises.map(ex => {
       const prev = getPrevPerformance(ex.id);

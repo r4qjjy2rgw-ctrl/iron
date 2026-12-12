@@ -798,6 +798,30 @@
   body.cover-mode .set-check { width: 44px; height: 44px; }
   /* Rest timer: keep Skip within thumb reach */
   body.cover-mode .skip-rest-btn { position: fixed; right: 16px; bottom: calc(24px + var(--safe)); }
+  /* Cover: reclaim space */
+  body.cover-mode .bottom-nav { width: calc(56px + env(safe-area-inset-right, 0px)); }
+  body.cover-mode .screen { padding-right: calc(56px + env(safe-area-inset-right, 0px)); }
+  body.cover-mode .nav-btn { padding: 14px 2px; font-size: 9px; }
+  body.cover-mode #workout-active { padding-right: calc(64px + env(safe-area-inset-right, 0px)); }
+  body.cover-mode .thumb-rail { width: calc(64px + env(safe-area-inset-right, 0px)); padding-left: 6px; padding-right: calc(6px + env(safe-area-inset-right, 0px)); }
+  body.cover-mode .screen-header { padding: 12px 12px 0; }
+  body.cover-mode .screen-title { font-size: 32px; }
+  body.cover-mode .px20, body.cover-mode .date-nav { padding-left: 12px; padding-right: 12px; }
+  body.cover-mode .divider { margin: 0 12px; }
+  body.cover-mode .week-strip { padding: 0 12px; margin: 6px 0 10px; gap: 4px; }
+  body.cover-mode .streak-bar { margin: 0 12px 10px; padding: 10px 12px; gap: 10px; }
+  body.cover-mode .history-list, body.cover-mode .progress-section { padding: 12px; }
+  body.cover-mode .weight-log-section { padding: 0 12px 12px; }
+  body.cover-mode .workout-header { padding: 10px 12px; }
+  body.cover-mode .exercise-nav { padding: 8px 12px; }
+  body.cover-mode .exercise-area { padding: 12px; }
+  body.cover-mode .exercise-title { font-size: 28px; }
+  body.cover-mode .set-row { padding: 10px; gap: 8px; }
+  body.cover-mode .set-num { width: 24px; }
+  body.cover-mode .num-input { padding: 8px 4px; }
+  body.cover-mode .set-row .num-input[inputmode="decimal"] { width: 64px !important; }
+  body.cover-mode .set-row .num-input[inputmode="numeric"] { width: 48px !important; }
+  body.cover-mode .set-check { width: 40px; height: 40px; margin-left: 0 !important; }
 </style>
 </head>
 <body>
@@ -2112,7 +2136,7 @@ function railStepExercise(dir) {
   if (idx >= 0 && idx < activeWorkout.exercises.length) switchExercise(idx);
 }
 
-const IRON_BUILD = '2026-11-14d';
+const IRON_BUILD = '2026-12-12a';
 
 (function initCoverMode() {
   try {

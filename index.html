@@ -827,11 +827,11 @@
   body.cover-mode .cover-only { display: block; }
   body.cover-mode .cover-hide { display: none !important; }
   body.cover-mode .bottom-nav {
-    width: calc(104px + env(safe-area-inset-right, 0px)); gap: 10px; background: var(--bg); border-left: none;
-    padding: 190px calc(12px + env(safe-area-inset-right, 0px)) calc(16px + var(--safe)) 0;
+    width: calc(100px + env(safe-area-inset-right, 0px)); gap: 10px; background: var(--bg); border-left: none;
+    padding: 190px calc(4px + env(safe-area-inset-right, 0px)) calc(12px + var(--safe)) 0;
     justify-content: flex-end;
   }
-  body.cover-mode .screen { padding-right: calc(104px + env(safe-area-inset-right, 0px)); }
+  body.cover-mode .screen { padding-right: calc(100px + env(safe-area-inset-right, 0px)); }
   body.cover-mode .nav-btn {
     flex: 0 0 64px; padding: 0; border-radius: 16px; background: var(--surface2); border: 1px solid var(--border);
     font-size: 12px; font-weight: 700; color: var(--text-dim);
@@ -855,10 +855,10 @@
   /* Logging: focus view */
   body.cover-mode #workout-active { padding-right: env(safe-area-inset-right, 0px); }
   body.cover-mode .thumb-rail { display: none; }
-  body.cover-mode .workout-header { padding: 14px 110px 8px 16px; border-bottom: none; }
+  body.cover-mode .workout-header { padding: 14px 8px 8px 16px; border-bottom: none; }
   body.cover-mode .exercise-nav { padding: 4px 16px 10px; border-bottom: 1px solid var(--border); }
   body.cover-mode .ex-tab { padding: 9px 14px; font-size: 15px; }
-  body.cover-mode .exercise-area { padding: 14px 16px 8px; display: flex; flex-direction: column; }
+  body.cover-mode .exercise-area { padding: 14px 4px 8px 16px; display: flex; flex-direction: column; }
   .fx-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 46px; line-height: .95; text-transform: uppercase; }
   .fx-tools { display: flex; gap: 6px; margin-top: 8px; }
   .fx-tools button { flex: 1; height: 40px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--border); color: var(--text-dim);
@@ -878,7 +878,7 @@
   .fx-val input:focus { outline: none; color: var(--accent); }
   .fx-lbl { font-size: 12px; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; }
   .fx-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 10px 0; }
-  .fx-bar { display: flex; gap: 10px; padding: 0 16px calc(14px + var(--safe)); }
+  .fx-bar { display: flex; gap: 10px; padding: 0 4px calc(10px + var(--safe)) 16px; }
   .fx-bar .fx-fin { width: 96px; height: 88px; border-radius: 20px; background: var(--surface2); border: 1px solid var(--border); color: var(--text-dim);
     font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 1px; cursor: pointer; }
   .fx-bar .fx-log { flex: 1; height: 88px; border: none; border-radius: 20px; background: var(--accent); color: #000;
@@ -2326,7 +2326,7 @@ function fxLater() {
   switchExercise(n === -1 ? activeExIdx : n);
 }
 
-const IRON_BUILD = '2026-12-12b';
+const IRON_BUILD = '2026-12-12c';
 
 (function initCoverMode() {
   try {

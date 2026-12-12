@@ -822,6 +822,70 @@
   body.cover-mode .set-row .num-input[inputmode="decimal"] { width: 64px !important; }
   body.cover-mode .set-row .num-input[inputmode="numeric"] { width: 48px !important; }
   body.cover-mode .set-check { width: 40px; height: 40px; margin-left: 0 !important; }
+  /* ═══ Cover redesign v2: B home (thumb column) + A logging (focus) ═══ */
+  .cover-only { display: none; }
+  body.cover-mode .cover-only { display: block; }
+  body.cover-mode .cover-hide { display: none !important; }
+  body.cover-mode .bottom-nav {
+    width: calc(104px + env(safe-area-inset-right, 0px)); gap: 10px; background: var(--bg); border-left: none;
+    padding: 190px calc(12px + env(safe-area-inset-right, 0px)) calc(16px + var(--safe)) 0;
+    justify-content: flex-end;
+  }
+  body.cover-mode .screen { padding-right: calc(104px + env(safe-area-inset-right, 0px)); }
+  body.cover-mode .nav-btn {
+    flex: 0 0 64px; padding: 0; border-radius: 16px; background: var(--surface2); border: 1px solid var(--border);
+    font-size: 12px; font-weight: 700; color: var(--text-dim);
+  }
+  body.cover-mode .nav-btn.active { color: var(--accent); }
+  body.cover-mode .nav-btn svg { width: 20px; height: 20px; }
+  #rail-start { display: none; }
+  body.cover-mode.on-home #rail-start.ready {
+    display: flex; flex: 1 1 auto; min-height: 120px; align-items: center; justify-content: center; text-align: center;
+    border: none; border-radius: 20px; background: var(--accent); color: #000; cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 24px; line-height: 1.05; text-transform: uppercase;
+  }
+  body.cover-mode #start-btn-wrap .btn-primary { display: none; }
+  body.cover-mode .rest-card { padding: 16px; text-align: left; }
+  body.cover-mode .rest-icon { display: none; }
+  body.cover-mode .rest-title { font-size: 28px; }
+  .cover-next { margin-top: 12px; border-top: 1px solid var(--border); }
+  .cover-next div { display: flex; justify-content: space-between; padding: 8px 0; font-size: 15px; color: var(--text); }
+  .cover-next span { color: var(--text-muted); }
+
+  /* Logging: focus view */
+  body.cover-mode #workout-active { padding-right: env(safe-area-inset-right, 0px); }
+  body.cover-mode .thumb-rail { display: none; }
+  body.cover-mode .workout-header { padding: 14px 110px 8px 16px; border-bottom: none; }
+  body.cover-mode .exercise-nav { padding: 4px 16px 10px; border-bottom: 1px solid var(--border); }
+  body.cover-mode .ex-tab { padding: 9px 14px; font-size: 15px; }
+  body.cover-mode .exercise-area { padding: 14px 16px 8px; display: flex; flex-direction: column; }
+  .fx-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 46px; line-height: .95; text-transform: uppercase; }
+  .fx-tools { display: flex; gap: 6px; margin-top: 8px; }
+  .fx-tools button { flex: 1; height: 40px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--border); color: var(--text-dim);
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+  .fx-pips { display: flex; gap: 8px; margin-top: 12px; }
+  .fx-pip { flex: 1; height: 30px; border-radius: 8px; border: none; background: var(--surface3); color: var(--text-muted);
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 13px; cursor: pointer; }
+  .fx-pip.done { background: var(--green); color: #000; }
+  .fx-pip.cur { background: var(--accent); color: #000; }
+  .fx-sub { font-size: 14px; color: var(--text-dim); margin-top: 8px; }
+  .fx-row { display: flex; align-items: center; gap: 10px; }
+  .fx-step { width: 72px; height: 72px; flex-shrink: 0; border-radius: 18px; background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-size: 34px; cursor: pointer; }
+  .fx-row.reps .fx-step { height: 56px; font-size: 28px; }
+  .fx-val { flex: 1; text-align: center; min-width: 0; }
+  .fx-val input { width: 100%; background: none; border: none; color: var(--text); text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 84px; line-height: .9; padding: 0; -webkit-appearance: none; }
+  .fx-row.reps .fx-val input { font-size: 46px; font-weight: 800; }
+  .fx-val input:focus { outline: none; color: var(--accent); }
+  .fx-lbl { font-size: 12px; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; }
+  .fx-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 10px 0; }
+  .fx-bar { display: flex; gap: 10px; padding: 0 16px calc(14px + var(--safe)); }
+  .fx-bar .fx-fin { width: 96px; height: 88px; border-radius: 20px; background: var(--surface2); border: 1px solid var(--border); color: var(--text-dim);
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 1px; cursor: pointer; }
+  .fx-bar .fx-log { flex: 1; height: 88px; border: none; border-radius: 20px; background: var(--accent); color: #000;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 32px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+  .fx-bar .fx-log.next { background: var(--green); }
+  #fx-bar { display: none; }
+  body.cover-mode #fx-bar { display: flex; }
 </style>
 </head>
 <body>
@@ -949,6 +1013,7 @@
 
   <!-- ═══ BOTTOM NAV ═══ -->
   <nav class="bottom-nav">
+    <button id="rail-start" onclick="coverStart()"></button>
     <button class="nav-btn active" onclick="switchScreen('home')" id="nav-home">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
       Today
@@ -978,6 +1043,10 @@
   </div>
   <div class="exercise-nav" id="exercise-nav"></div>
   <div class="exercise-area scroll-area" id="exercise-area"></div>
+  <div class="fx-bar" id="fx-bar">
+    <button class="fx-fin" onclick="showFinishModal()">FINISH</button>
+    <button class="fx-log" id="fx-log" onclick="fxLog()">LOG</button>
+  </div>
   <!-- Right-thumb controls, shown only on the Duo cover screen -->
   <div class="thumb-rail" id="thumb-rail">
     <button class="rail-btn" onclick="showFinishModal()">
@@ -1368,6 +1437,7 @@ function switchScreen(id) {
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('screen-'+id).classList.add('active');
   document.getElementById('nav-'+id).classList.add('active');
+  document.body.classList.toggle('on-home', id==='home');
   if(id==='home') renderHome();
   if(id==='history') renderHistory();
   if(id==='progress') renderProgress();
@@ -1774,6 +1844,7 @@ function renderHome() {
   // Always allow starting a session today, even if one was logged or it's a rest day
   // If something was already logged today, follow the A/B rotation instead of the schedule
   const extraWorkout = existingSession ? getNextWorkout() : nextWorkout;
+  setCoverStart(isViewingToday ? extraWorkout : null);
   const startBtn = isViewingToday
     ? `<button class="btn-primary mt12" onclick="startWorkout('${extraWorkout.id}')">Start ${extraWorkout.name} →</button>`
     : '';
@@ -1805,6 +1876,7 @@ function renderHome() {
         <div class="rest-icon">🛌</div>
         <div class="rest-title">Rest Day</div>
         <div class="rest-sub">Recovery is part of the program.<br>Next session: ${getNextWorkoutDayName()}</div>
+        <div class="cover-only cover-next">${nextWorkout.exercises.map(e=>`<div>${e.name}<span>${e.sets}×${e.reps}</span></div>`).join('')}</div>
       </div>`;
     btnWrap.innerHTML = `<p style="text-align:center;color:var(--text-muted);font-size:13px;padding:8px 0">Next up: <strong style="color:var(--text)">${nextWorkout.name}</strong></p>` + startBtn;
   } else {
@@ -2032,6 +2104,7 @@ function renderActiveWorkout() {
   // Exercise area
   const area = document.getElementById('exercise-area');
   const ex = workout.exercises[activeExIdx];
+  if (document.body.classList.contains('cover-mode')) { renderFocus(area, ex); updateThumbRail(); return; }
   const prev = getPrevPerformance(ex.id);
 
   let setsHtml = ex.sets.map((set,si) => {
@@ -2136,7 +2209,124 @@ function railStepExercise(dir) {
   if (idx >= 0 && idx < activeWorkout.exercises.length) switchExercise(idx);
 }
 
-const IRON_BUILD = '2026-12-12a';
+
+// ─── Cover redesign: home start rail + focus logging ───
+let coverStartWorkout = null, fxSetIdx = null;
+function setCoverStart(wk) {
+  coverStartWorkout = wk;
+  const b = document.getElementById('rail-start');
+  if (!b) return;
+  b.classList.toggle('ready', !!wk);
+  document.body.classList.toggle('on-home', !!document.querySelector('#screen-home.active'));
+  b.innerHTML = wk ? 'Start<br>' + wk.name.replace(/^Workout\s*/i, '') : '';
+}
+function coverStart() { if (coverStartWorkout) startWorkout(coverStartWorkout.id); }
+
+function fxCurSet(ex) {
+  if (fxSetIdx !== null && ex.sets[fxSetIdx]) return fxSetIdx;
+  return ex.sets.findIndex(s => !s.logged);
+}
+function renderFocus(area, ex) {
+  const si = fxCurSet(ex);
+  const name = ex.actualName || ex.name;
+  const prev = getPrevPerformance(ex.actualId || ex.id);
+  const rec = getRecommendedWeight(ex);
+  const pips = ex.sets.map((s, i) =>
+    `<button class="fx-pip ${s.logged ? 'done' : ''} ${i === si ? 'cur' : ''}" onclick="fxPick(${i})">${s.logged ? '✓ ' : ''}${s.weight || 0}×${s.reps}</button>`).join('');
+  let mid;
+  if (si === -1) {
+    const left = activeWorkout.exercises.filter(e => e.sets.some(s => !s.logged)).length;
+    mid = `<div style="text-align:center"><div class="fx-title" style="color:var(--green)">Done</div>
+      <div class="fx-sub">${left ? left + ' lift' + (left > 1 ? 's' : '') + ' left — tap one above or Next Lift' : 'All lifts logged'}</div></div>`;
+  } else {
+    const set = ex.sets[si];
+    const plates = (typeof calcPlates === 'function') ? fxPlateText(set.weight) : '';
+    mid = `
+      <div class="fx-row">
+        <button class="fx-step" aria-label="Less weight" onclick="fxAdj('weight',-5)">−</button>
+        <div class="fx-val"><input type="number" inputmode="decimal" value="${set.weight || ''}" placeholder="0" aria-label="Weight" onchange="fxSet('weight',this.value)">
+          <div class="fx-lbl">lbs${plates ? ' · ' + plates : ''}</div></div>
+        <button class="fx-step" aria-label="More weight" onclick="fxAdj('weight',5)">+</button>
+      </div>
+      <div class="fx-row reps">
+        <button class="fx-step" aria-label="Fewer reps" onclick="fxAdj('reps',-1)">−</button>
+        <div class="fx-val"><input type="number" inputmode="numeric" value="${set.reps}" aria-label="Reps" onchange="fxSet('reps',this.value)">
+          <div class="fx-lbl">reps</div></div>
+        <button class="fx-step" aria-label="More reps" onclick="fxAdj('reps',1)">+</button>
+      </div>`;
+  }
+  const lastTxt = prev ? `Last: ${prev.weight} × ${prev.reps}` : 'No previous data';
+  const recTxt = rec && si !== -1 ? ` · <a href="#" style="color:var(--accent)" onclick="event.preventDefault();applyRecommendation(${rec.weight})">use ${rec.weight}</a>` : '';
+  const others = activeWorkout.exercises.length > 1;
+  area.innerHTML = `
+    <div class="fx-title">${name}</div>
+    <div class="fx-pips">${pips}</div>
+    <div class="fx-sub">${si === -1 ? '' : 'Set ' + (si + 1) + ' of ' + ex.sets.length + ' · '}${lastTxt}${recTxt}</div>
+    <div class="fx-mid">${mid}</div>
+    <div class="fx-tools">
+      ${others ? `<button onclick="fxLater()">↓ Later</button>` : ''}
+      <button onclick="openSwapModal(${activeExIdx})">⇄ Swap</button>
+      <button onclick="addSet()">+ Set</button>
+    </div>`;
+  const log = document.getElementById('fx-log');
+  if (si === -1) {
+    const nxt = fxNextUnfinished();
+    log.textContent = nxt === -1 ? 'Finish' : 'Next Lift';
+    log.classList.add('next');
+  } else {
+    log.textContent = ex.sets[si].logged ? 'Save S' + (si + 1) : 'Log Set ' + (si + 1);
+    log.classList.remove('next');
+  }
+}
+function fxPlateText(w) {
+  try {
+    const r = calcPlates(w);
+    const list = Array.isArray(r) ? r : (r && r.plates) || [];
+    return list.length ? list.join('+') + '/side' : '';
+  } catch (e) { return ''; }
+}
+function fxNextUnfinished() {
+  const exs = activeWorkout.exercises;
+  for (let k = 1; k <= exs.length; k++) {
+    const i = (activeExIdx + k) % exs.length;
+    if (exs[i].sets.some(s => !s.logged)) return i;
+  }
+  return -1;
+}
+function fxPick(i) {
+  const ex = activeWorkout.exercises[activeExIdx];
+  fxSetIdx = (fxCurSet(ex) === i && ex.sets[i].logged) ? null : i;
+  if (ex.sets[i].logged && fxSetIdx === null) { ex.sets[i].logged = false; }
+  renderActiveWorkout();
+}
+function fxAdj(field, d) {
+  const ex = activeWorkout.exercises[activeExIdx];
+  const si = fxCurSet(ex); if (si === -1) return;
+  const set = ex.sets[si];
+  set[field] = Math.max(0, (set[field] || 0) + d);
+  // carry a weight change forward to later unlogged sets
+  if (field === 'weight') ex.sets.forEach((s, i) => { if (i > si && !s.logged) s.weight = set.weight; });
+  renderActiveWorkout();
+}
+function fxSet(field, v) { const ex = activeWorkout.exercises[activeExIdx]; const si = fxCurSet(ex); if (si === -1) return; fxAdj(field, (parseFloat(v) || 0) - (ex.sets[si][field] || 0)); }
+function fxLog() {
+  const ex = activeWorkout.exercises[activeExIdx];
+  const si = fxCurSet(ex);
+  if (si === -1) { const n = fxNextUnfinished(); n === -1 ? showFinishModal() : switchExercise(n); return; }
+  if (ex.sets[si].logged) { fxSetIdx = null; renderActiveWorkout(); return; }
+  fxSetIdx = null;
+  logSet(si);
+}
+function fxLater() {
+  const exs = activeWorkout.exercises;
+  const [cur] = exs.splice(activeExIdx, 1);
+  exs.push(cur);
+  if (activeExIdx >= exs.length - 1) activeExIdx = 0;
+  const n = exs.findIndex((e, i) => i !== exs.length - 1 && e.sets.some(s => !s.logged));
+  switchExercise(n === -1 ? activeExIdx : n);
+}
+
+const IRON_BUILD = '2026-12-12b';
 
 (function initCoverMode() {
   try {
@@ -2218,7 +2408,7 @@ function applyRecommendation(weight) {
 }
 
 function switchExercise(idx) {
-  activeExIdx = idx;
+  activeExIdx = idx; fxSetIdx = null;
   renderActiveWorkout();
   document.getElementById('exercise-area').scrollTop = 0;
 }

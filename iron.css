@@ -1,0 +1,620 @@
+:root {
+  color-scheme: dark;
+  --bg: #0c0d0f;
+  --surface: #191b1e;
+  --surface3: #26292e;
+  --border: #2b2e32;
+  --accent: #bffb42;
+  --text: #f6f7f8;
+  --text-muted: #aaafb7;
+  --green: var(--accent);
+  --red: #ff9087;
+  --gap: clamp(14px, 4vw, 32px);
+  --bottom: env(safe-area-inset-bottom, 0px);
+  font:
+    16px -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+body {
+  position: fixed;
+  inset: var(--top, 0) 0 auto;
+  height: 100vh;
+  height: var(--height, 100dvh);
+  overflow: hidden;
+}
+main,
+#workout-active,
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0
+    env(safe-area-inset-left);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+main > *,
+#workout-active > * {
+  width: min(100%, 1120px);
+}
+header,
+.line,
+.weight-entry,
+.assign-row,
+.tpl-ex-header,
+.plate-calc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+header,
+nav,
+footer,
+#exercise-nav,
+#rest-timer-overlay {
+  flex: none;
+}
+header {
+  padding: 8px var(--gap);
+}
+strong {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 20px;
+  letter-spacing: 1px;
+  font-weight: 950;
+  font-style: italic;
+}
+i {
+  background: var(--accent);
+  width: 6px;
+  height: 19px;
+  box-shadow:
+    8px 0 var(--accent),
+    16px 0 var(--accent);
+  transform: skew(-16deg);
+  margin: 0 10px 0 3px;
+}
+button,
+select,
+input,
+.picker-option,
+.sched-day,
+.tpl-tab,
+summary {
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: var(--surface3);
+  border: none;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+button:active {
+  transform: scale(0.97);
+}
+button:disabled {
+  opacity: 0.35;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+button svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+header button,
+nav button,
+.line,
+.week button {
+  background: transparent;
+}
+header button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+}
+#page,
+#exercise-area {
+  padding: 0 var(--gap) 28px;
+  overflow: auto;
+  flex: 1;
+  overscroll-behavior: contain;
+}
+h1,
+h2 {
+  font-size: 28px;
+  letter-spacing: -1px;
+  line-height: 1.12;
+}
+h1 {
+  margin: 7px 0 12px;
+}
+h3 {
+  font-size: 19px;
+  letter-spacing: -0.5px;
+  margin: 20px 0 12px;
+}
+small,
+p,
+.plate-note,
+.analysis-box,
+#layout-info {
+  display: block;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1.45;
+}
+small {
+  margin-top: 3px;
+}
+.line {
+  width: 100%;
+  text-align: left;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.line:has(h1),
+.line:has(h3) {
+  padding: 0;
+  border: 0;
+}
+.lift {
+  gap: 15px;
+  padding: 16px 0;
+  font-size: 17px;
+}
+.lift div {
+  flex: 1;
+}
+em,
+.labels,
+.eyebrow,
+.section-label,
+.picker-cat-header {
+  font:
+    600 12px ui-monospace,
+    Menlo,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+.eyebrow,
+.accent,
+.active,
+.pr-flash,
+.current b {
+  color: var(--accent);
+}
+.week,
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 0.65fr repeat(7, 1fr) 0.65fr;
+  gap: 2px;
+  margin: 6px 0 20px;
+}
+.week button {
+  padding: 7px 0 5px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.week b,
+.week span {
+  display: block;
+  color: var(--text);
+  margin-top: 5px;
+  font-size: 17px;
+}
+.week span {
+  height: 11px;
+  line-height: 10px;
+  color: var(--accent);
+}
+.week .chosen,
+.week .chosen *,
+.on,
+.btn-primary,
+.logged button,
+#resume {
+  background: var(--accent);
+  color: #121605;
+}
+.week button:first-child,
+.week button:last-child {
+  font-size: 24px;
+}
+.hero,
+article,
+.finish-summary {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 10px 0;
+}
+.hero {
+  background: #1a1d20 url(plates.svg) no-repeat right top;
+  background-size: 38% auto;
+  padding: 22px;
+}
+.hero h2 {
+  font-size: clamp(29px, 6vw, 39px);
+  margin: 14px 0 6px;
+  max-width: 73%;
+}
+.hero p {
+  max-width: 72%;
+  margin: 0 0 22px;
+}
+.btn-primary {
+  width: 100%;
+  font-weight: 750;
+  min-height: 52px;
+  font-size: 17px;
+}
+nav,
+footer,
+#exercise-nav,
+.tpl-tabs,
+.actions,
+.layout-toggle,
+.weight-input-row,
+.tpl-ex-row,
+.summary-stat-row,
+.plate-row,
+.tpl-ex-controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+nav,
+footer {
+  border-top: 1px solid var(--border);
+  padding: 7px var(--gap) calc(7px + var(--bottom));
+  background: #121315;
+}
+nav button {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  padding: 5px 0;
+}
+nav button,
+.actions > *,
+.layout-toggle > *,
+.tpl-ex-row > *,
+.summary-stat {
+  flex: 1;
+}
+.actions,
+.layout-toggle,
+.tpl-ex-row {
+  margin: 12px 0;
+}
+.actions button,
+.tpl-ex-row,
+.layout-toggle,
+.steps {
+  font-size: 14px;
+  padding-inline: 4px;
+}
+input,
+select {
+  width: 100%;
+  font-size: 16px;
+}
+#workout-active,
+.modal-overlay,
+#rest-timer-overlay {
+  display: none;
+}
+#workout-active.open,
+.modal-overlay.show,
+#rest-timer-overlay.show {
+  display: flex;
+}
+#workout-active header div {
+  flex: 1;
+}
+#workout-active header button:last-child {
+  color: var(--accent);
+}
+#exercise-nav,
+.tpl-tabs {
+  overflow: auto;
+  padding: 4px var(--gap) 12px;
+  scrollbar-width: none;
+}
+#exercise-nav button,
+.tpl-tab {
+  flex: none;
+  font-size: 14px;
+}
+#exercise-area {
+  padding-top: 14px;
+}
+.eyebrow + h2 {
+  margin-top: 9px;
+}
+.set {
+  display: grid;
+  grid-template-columns: 32px 1.3fr 1fr 46px;
+  gap: 7px;
+  text-align: center;
+  align-items: center;
+  margin: 9px 0;
+}
+.set input {
+  font-size: 23px;
+  text-align: center;
+  padding: 10px 2px;
+  font-weight: 700;
+  appearance: textfield;
+}
+input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.current input {
+  box-shadow: inset 0 0 0 1px #859861;
+}
+.logged input {
+  background: #1a2416;
+  color: #d0eea2;
+}
+.set button {
+  font-size: 20px;
+}
+#rest-timer-overlay {
+  align-items: center;
+  gap: 5px;
+  padding: 6px var(--gap);
+  background: var(--surface);
+}
+#rest-timer-overlay small {
+  flex: 1;
+}
+footer button:first-child {
+  width: 24%;
+  height: 52px;
+}
+.plate-row {
+  margin: 6px 0;
+}
+.plate-chip {
+  background: var(--surface3);
+  padding: 8px;
+}
+.modal-overlay {
+  justify-content: flex-end;
+  background: #000a;
+  z-index: 5;
+}
+.modal-sheet,
+dialog {
+  width: min(100%, 580px);
+  background: var(--surface);
+  padding: 20px var(--gap) calc(18px + var(--bottom));
+  border: 0;
+  border-radius: 18px 18px 0 0;
+  overflow: auto;
+  max-height: 95%;
+  overscroll-behavior: contain;
+}
+dialog {
+  border-radius: 16px;
+  max-height: 85dvh;
+}
+dialog::backdrop {
+  background: #000a;
+}
+dialog header {
+  padding: 0;
+}
+.modal-title,
+.summary-stat-val {
+  font-size: 23px;
+  font-weight: 750;
+  margin-bottom: 12px;
+}
+.summary-stat,
+.picker-opt-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.summary-stat-val {
+  color: var(--text);
+}
+.pr-flash,
+.weight-entry,
+.assign-row,
+.analysis-box {
+  padding: 10px 0;
+}
+.btn-secondary,
+.tpl-danger,
+.tpl-add-ex-btn {
+  width: 100%;
+  margin-top: 8px;
+}
+.tpl-danger,
+.delete {
+  color: var(--red);
+}
+.tpl-tabs {
+  padding-inline: 0;
+}
+.tpl-exercise {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.tpl-ex-controls button {
+  width: 42px;
+}
+.tpl-ex-row input {
+  margin-top: 5px;
+}
+.picker-option {
+  margin: 6px 0;
+}
+.picker-cat-header,
+.section-label {
+  margin: 20px 0 10px;
+}
+.schedule-grid {
+  grid-template-columns: repeat(7, 1fr);
+}
+.sched-day {
+  text-align: center;
+  padding: 9px 0;
+  font-size: 13px;
+}
+.assign-select {
+  width: 55%;
+}
+.cover-mode {
+  --gap: 10px;
+}
+.cover-mode header {
+  padding-block: 2px;
+}
+.cover-mode .hero {
+  padding: 15px;
+}
+.cover-mode .lift,
+.cover-mode .line {
+  padding-block: 6px;
+}
+.cover-mode .week {
+  margin: 0;
+}
+.cover-mode .steps {
+  margin: 4px 0;
+}
+@media (min-width: 740px) {
+  .split,
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4vw;
+  }
+  .grid {
+    gap: 0 32px;
+  }
+  #page {
+    padding-top: 3vh;
+  }
+  nav,
+  footer {
+    max-width: 680px;
+  }
+  .modal-overlay {
+    justify-content: center;
+  }
+  .modal-sheet {
+    border-radius: 18px;
+  }
+}
+@media (max-height: 485px) {
+  nav button {
+    display: flex;
+    justify-content: center;
+  }
+  nav,
+  footer {
+    padding-block: 2px calc(2px + var(--bottom));
+  }
+  #workout-active.open {
+    display: grid;
+    grid-template-columns: 29% 71%;
+    grid-template-rows: auto 1fr auto auto;
+    align-items: stretch;
+  }
+  #workout-active header {
+    grid-column: span 2;
+  }
+  #exercise-nav {
+    grid-row: 2/5;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: calc(6px + var(--bottom));
+  }
+  #exercise-area,
+  #rest-timer-overlay,
+  footer {
+    grid-column: 2;
+  }
+  #exercise-area .split {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    gap: 10px;
+  }
+  #exercise-area .line {
+    flex-wrap: wrap;
+  }
+  #exercise-area .line small {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+.picker-option {
+  width: 100%;
+  text-align: left;
+}
+@media (max-height: 485px) and (max-width: 680px) {
+  #exercise-area .split {
+    display: block;
+  }
+}
+@media (max-width: 360px) {
+  .actions button {
+    font-size: 12px;
+  }
+  .hero {
+    background-size: 32% auto;
+  }
+}
+@media (min-width: 740px) {
+  .hero {
+    background-size: min(36%, 158px) auto;
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 180">
+<defs>
+<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#737a80"/><stop offset=".3" stop-color="#31363a"/><stop offset=".75" stop-color="#0e1011"/><stop offset="1" stop-color="#404345"/></linearGradient>
+<g id="disc"><circle cx="13" r="72" fill="url(#rim)"/><circle r="72" fill="#16181a" stroke="url(#rim)" stroke-width="3"/><circle r="61" stroke="#34373a" stroke-width="4" fill="#1c1f21"/><circle r="35" fill="#111315" stroke="#3f4448"/><circle r="19" fill="url(#rim)"/><circle r="12" fill="#0d0f11"/></g>
+</defs>
+<g transform="translate(75 89) rotate(27) scale(.72 1)"><use href="#disc" x="80"/><use href="#disc" x="54"/><use href="#disc" x="27"/><use href="#disc"/><path d="M-57 0a57 57 0 0 1 57-57" fill="none" stroke="#bffb42" stroke-width="3"/><text y="53" text-anchor="middle" font-family="Helvetica" font-weight="900" font-size="16" fill="#93989b">45</text></g></svg>

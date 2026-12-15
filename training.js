@@ -1,3 +1,12 @@
+const LAT_PULLDOWN = {
+  id: "pulldown",
+  name: "Lat Pulldown",
+  sets: 3,
+  reps: 10,
+  muscle: "Back",
+  notes: "Wide grip, pull to upper chest, lean back slightly",
+};
+
 const BEGINNER_PROGRAM = {
   name: "Starting Strength 3×5",
   daysPerWeek: 3,
@@ -31,6 +40,7 @@ const BEGINNER_PROGRAM = {
           muscle: "Back",
           notes: "Brace on bench, pull elbow to hip — each side",
         },
+        { ...LAT_PULLDOWN },
         {
           id: "curl",
           name: "Dumbbell Curl",
@@ -69,6 +79,7 @@ const BEGINNER_PROGRAM = {
           muscle: "Back/Legs",
           notes: "Single working set — it's enough",
         },
+        { ...LAT_PULLDOWN },
         {
           id: "tric",
           name: "Tricep Pushdown",
@@ -345,14 +356,7 @@ const EXERCISE_LIBRARY = {
     },
   ],
   "Pull (Vertical)": [
-    {
-      id: "pulldown",
-      name: "Lat Pulldown",
-      sets: 3,
-      reps: 10,
-      muscle: "Back",
-      notes: "Wide grip, pull to upper chest, lean back slightly",
-    },
+    { ...LAT_PULLDOWN },
     {
       id: "pullup",
       name: "Pull-ups",
